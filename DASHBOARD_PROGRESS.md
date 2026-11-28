@@ -1,5 +1,17 @@
 # 📊 AtmoSync Power BI Dashboard — Development Log
 
+### Day 1: Repository Setup & Project Documentation (`README.md`)
+- Created and structured the project `README.md` for the AtmoSync Micro-Climate Arbitrage Analytics repository.
+- Documented the problem statement, spoilage arbitrage use case, system architecture, and team branch workflow.
+- Established documentation guidelines to track analytical progress alongside data engineering deliverables.
+
+---
+
+### Day 2: Dataset Ingestion & Preparation (7 CSV Files)
+- Uploaded and organized all 7 processed `.csv` datasets into the repository for dashboard modeling (`arbitrage_all_opportunities.csv`, `city_product_prices.csv`, `container_capacity_summary.csv`, `price_cost_scenarios.csv`, `same_day_price_comparison.csv`, `sensor_container_combined.csv`, and supporting reference data).
+- Verified dataset schemas, column headers, and readiness for Power BI data modeling.
+
+---
 ### Day 3: Dashboard Architecture & KPI Definition (Nov 27, 2026)
 - Defined core Power BI executive KPIs for the AtmoSync Micro-Climate Arbitrage project.
 - Mapped key metrics for active containers, average temperature/humidity levels, and spoilage risk status.
