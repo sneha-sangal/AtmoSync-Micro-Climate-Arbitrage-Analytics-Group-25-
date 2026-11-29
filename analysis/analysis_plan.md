@@ -13,7 +13,7 @@ To analyse environmental data collected from agricultural shipping containers an
 
 ## 3. Exploratory Data Analysis (EDA)
 
-The following activities will be performed:
+The following activities were performed during the analysis:
 
 - Understand dataset structure.
 - Check missing values and duplicate records.
@@ -65,4 +65,4 @@ Week 4: Validation and integration with other project modules.
 
 ## 9. Current Status
 
-Initial planning completed. Actual analysis will begin after receiving the cleaned dataset.
+Dataset exploration, descriptive statistical analysis, shipment analysis, route analysis, market price analysis, container analysis, sensor-container integration and preliminary arbitrage analysis have been completed. Further validation and spoilage risk assessment remain part of the future scope.
