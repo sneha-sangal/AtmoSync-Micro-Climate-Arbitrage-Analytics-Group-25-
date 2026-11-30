@@ -9,7 +9,19 @@ AtmoSync analyzes micro-climate conditions, IoT sensor readings, market prices, 
 - **Data Visualization:** Created 12 analytical charts covering price arbitrage, route scenarios, container capacity, and sensor trends.
 - **Dashboard & Documentation (Weeks 3–4):** Building an interactive Power BI dashboard from the 7 analytical datasets and compiling complete project documentation.
 
-## Datasets Used for Dashboard
+## Dataset Dictionary
+
+All visualizations and KPI calculations in the Power BI dashboard are powered by seven cleaned and processed CSV datasets:
+
+| Dataset File | Description | Key Fields Used |
+| :--- | :--- | :--- |
+| `arbitrage_all_opportunities.csv` | Core shipment dataset detailing cross-city arbitrage opportunities and profitability metrics. | `Shipment_ID`, `Origin_City`, `Destination_City`, `Product`, `Transport_Cost`, `Gross_Margin`, `Price_Gap` |
+| `city_product_prices.csv` | Market price benchmarks across origin and destination hubs for perishable commodities. | `City`, `Product`, `Current_Price`, `Benchmark_Price`, `Price_Spread` |
+| `sensor_container_combined.csv` | Combined IoT micro-climate telemetry tracking real-time environmental conditions inside containers. | `Container_ID`, `Average_Temp`, `Average_Humidity`, `Average_Vibration`, `Refrigeration_Status` |
+| `container_capacity_summary.csv` | Fleet-level breakdown of container types, total counts, and load capacities. | `Container_Type`, `Total_Containers`, `Average_Capacity` |
+| `shipment_analysis_detail.csv` | Granular transit logs capturing shipment volume, duration, and delivery performance. | `Shipment_ID`, `Quantity_KG`, `Transit_Hours`, `Transport_Mode` |
+| `route_cost_scenarios.csv` | Comparative cost models evaluating alternative rerouting paths and transport modes. | `Origin_City`, `Destination_City`, `Transport_Mode`, `Transport_Cost` |
+| `same_day_price_comparison.csv` | Daily high-low market price spread tracker used to validate time-sensitive rerouting decisions. | `Date`, `Product`, `Highest_Price`, `Lowest_Price` |
 - `arbitrage_all_opportunities.csv`
 - `city_product_prices.csv`
 - `container_capacity_summary.csv`
