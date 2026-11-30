@@ -1,0 +1,43 @@
+# 📊 AtmoSync Power BI Dashboard — Development Log
+
+### Day 1: Repository Setup & Project Documentation (`README.md`)
+- Created and structured the project `README.md` for the AtmoSync Micro-Climate Arbitrage Analytics repository.
+- Documented the problem statement, spoilage arbitrage use case, system architecture, and team branch workflow.
+- Established documentation guidelines to track analytical progress alongside data engineering deliverables.
+
+---
+
+### Day 2: Dataset Ingestion & Preparation (7 CSV Files)
+- Uploaded and organized all 7 processed `.csv` datasets into the repository for dashboard modeling (`arbitrage_all_opportunities.csv`, `city_product_prices.csv`, `container_capacity_summary.csv`, `price_cost_scenarios.csv`, `same_day_price_comparison.csv`, `sensor_container_combined.csv`, and supporting reference data).
+- Verified dataset schemas, column headers, and readiness for Power BI data modeling.
+
+---
+### Day 3: Dashboard Architecture & KPI Definition (Nov 27, 2026)
+- Defined core Power BI executive KPIs for the AtmoSync Micro-Climate Arbitrage project.
+- Mapped key metrics for active containers, average temperature/humidity levels, and spoilage risk status.
+- Planned summary cards and visual sections to highlight high-value route arbitrage opportunities.
+
+---
+
+### Day 4: Page 1 Implementation & Data Integrity Check (Nov 28, 2026)
+
+#### Page 1: Arbitrage Overview (Command Center) — ✅ Completed
+- **Status:** Built and verified against source datasets (`arbitrage_all_opportunities.csv`, `city_product_prices.csv`).
+- **KPI Summary Cards:**
+  - **Total Shipments:** 2K
+  - **Average Transport Cost per KG:** 392.38
+  - **Estimated Gross Margin per KG:** 2.46K
+  - **Potential Price Gap:** 6.43K
+- **Visualizations Included:**
+  - **Potential Price Gap by Destination City (Bar Chart):** Compares arbitrage price gaps across key destination hubs (Nagpur, Bengaluru, Mumbai, Ahmedabad, Kolkata, Kochi, Hyderabad, Chennai, Tirupati, Pune, Vijayawada, Delhi).
+  - **Total Shipments by Product (Donut Chart):** Tracks shipment distribution across perishable commodities—Avocados (26.04%), Tomatoes (21.42%), Mangoes (19.14%), Bananas (18.36%), and Grapes (15.03%).
+- **Data Integrity Check:** Verified all KPI aggregations and category percentages match the underlying CSV records.
+
+![Arbitrage Overview Dashboard](SCREENSHOT%201.png)
+
+---
+
+#### Upcoming Pages (In Progress with Visualization Teammate)
+- **Page 2 (Spoilage Risk & Container Telemetry):** 🔄 In Progress — Tracking "At-Risk" containers and micro-climate degradation curves.
+- **Page 3 (Rerouting & Financial Impact):** ⏳ Planned — Recommended secondary market reroutes and margin optimization alerts.
+-
