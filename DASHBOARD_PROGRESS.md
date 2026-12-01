@@ -37,7 +37,15 @@
 
 ---
 
-#### Upcoming Pages (In Progress with Visualization Teammate)
-- **Page 2 (Spoilage Risk & Container Telemetry):** 🔄 In Progress — Tracking "At-Risk" containers and micro-climate degradation curves.
-- **Page 3 (Rerouting & Financial Impact):** ⏳ Planned — Recommended secondary market reroutes and margin optimization alerts.
+## Page 2 Blueprint & Planned KPIs (Container Telemetry & Spoilage Risk)
+* **Target Datasets:** `sensor_container_combined.csv` and `container_capacity_summary.csv`
+* **Planned KPI Cards:**
+  * **Average Container Temperature (°C):** Monitors real-time thermal stability across active perishable shipments.
+  * **Average Relative Humidity (%):** Tracks moisture levels to detect early condensation or spoilage conditions.
+  * **Active Fleet Capacity Utilization:** Summarizes total containers in transit and average load capacity by container type.
+* **Planned Visuals:**
+  * **Refrigeration Status Breakdown:** Bar/donut chart comparing active cooling vs. alert-triggered containers.
+  * **Vibration & Environmental Risk Trend:** Line/bar comparison identifying transit routes with elevated micro-climate stress.
+* **Upcoming — Page 3 (Rerouting & Financial Impact):** Planned — Recommended secondary market reroutes and margin optimization alerts.
+*
 -
