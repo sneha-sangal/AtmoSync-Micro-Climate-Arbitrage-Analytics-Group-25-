@@ -30,3 +30,12 @@ All visualizations and KPI calculations in the Power BI dashboard are powered by
 - `sensor_container_combined.csv`
 - `shipment_analysis_data.csv`
 
+## KPI Calculation Formulas & Business Logic
+
+To maintain consistency between the processed datasets and Power BI visuals, the following business definitions are applied across the dashboard:
+
+* **Potential Price Gap (₹/KG):** Measures the unit market price spread between the destination hub and origin market (`Destination_Price - Origin_Price`).
+* **Estimated Gross Margin (₹/KG):** Represents net profitability per kilogram after deducting logistics expenses (`Potential_Price_Gap - Transport_Cost`).
+* **Total Shipments Tracked:** Count of validated transit records (`2,000` active shipments across monitored agricultural corridors).
+* **Spoilage Risk Threshold:** Flags containers exceeding safe temperature or humidity tolerances during transit for immediate secondary-market rerouting.
+*
