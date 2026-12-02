@@ -37,9 +37,14 @@ def main():
 
     print("Required columns: OK")
 
-    missing_margin_data = df[
-        df["Average_Transport_Cost_Per_KG"].isna()
-        | df["Estimated_Gross_Margin_Per_KG"].isna()
+   missing_margin_data = df[
+        df[
+            [
+                "Potential_Price_Gap",
+                "Average_Transport_Cost_Per_KG",
+                "Estimated_Gross_Margin_Per_KG",
+            ]
+        ].isna().any(axis=1)
     ]
 
     available_margin_data = df.dropna(
