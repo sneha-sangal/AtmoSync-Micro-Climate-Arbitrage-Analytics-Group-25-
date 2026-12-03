@@ -48,4 +48,10 @@
   * **Vibration & Environmental Risk Trend:** Line/bar comparison identifying transit routes with elevated micro-climate stress.
 * **Upcoming — Page 3 (Rerouting & Financial Impact):** Planned — Recommended secondary market reroutes and margin optimization alerts.
 *
--
+## Data Validation & Quality Audit Checklist
+To ensure 100% reporting accuracy across all Power BI visuals, the following quality audits were completed across all seven processed CSV datasets:
+* **Schema & Column Integrity:** Verified consistent headers, data types, and units across `arbitrage_all_opportunities.csv`, `city_product_prices.csv`, and all supporting telemetry/route tables.
+* **Missing & Duplicate Record Check:** Confirmed zero null keys or duplicate `Shipment_ID` / `Container_ID` records prior to loading tables into the Power BI data model.
+* **Aggregation Reconciliation:** Cross-checked Power BI KPI totals (`2,000` total shipments, `₹392.38/KG` average transport cost, and commodity share percentages) directly against raw CSV row counts.
+* **Date & Geographic Standardization:** Validated consistent city naming (`Nagpur`, `Bengaluru`, `Mumbai`, etc.) and timestamp formatting for accurate cross-filtering.
+*
