@@ -33,6 +33,20 @@ df["Transport_Cost"] = pd.to_numeric(
 
 df = df.dropna(subset=["Quantity_KG", "Transport_Cost"])
 
+# Validate positive shipment values
+invalid_rows = df[
+    (df["Quantity_KG"] <= 0)
+    | (df["Transport_Cost"] < 0)
+]
+
+print("Invalid shipment records:", len(invalid_rows))
+
+df = df[
+    (df["Quantity_KG"] > 0)
+    & (df["Transport_Cost"] >= 0)
+]
+
+print("Valid shipment records:", len(df))
 # Display summary
 print("Total Shipments:", df["Shipment_ID"].nunique())
 print("Total Quantity:", df["Quantity_KG"].sum(), "KG")
