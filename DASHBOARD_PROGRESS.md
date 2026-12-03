@@ -37,15 +37,13 @@
 
 ---
 
-## Page 2 Blueprint & Planned KPIs (Container Telemetry & Spoilage Risk)
-* **Target Datasets:** `sensor_container_combined.csv` and `container_capacity_summary.csv`
-* **Planned KPI Cards:**
-  * **Average Container Temperature (°C):** Monitors real-time thermal stability across active perishable shipments.
-  * **Average Relative Humidity (%):** Tracks moisture levels to detect early condensation or spoilage conditions.
-  * **Active Fleet Capacity Utilization:** Summarizes total containers in transit and average load capacity by container type.
-* **Planned Visuals:**
-  * **Refrigeration Status Breakdown:** Bar/donut chart comparing active cooling vs. alert-triggered containers.
-  * **Vibration & Environmental Risk Trend:** Line/bar comparison identifying transit routes with elevated micro-climate stress.
+## Page 2 Overview — Container Telemetry & Spoilage Risk
+* **Objective:** Monitors real-time micro-climate stability and fleet capacity across active perishable shipments to prevent thermal or moisture-driven spoilage during transit.
+* **Core Telemetry KPIs:** Tracks average container temperature (°C), average relative humidity (%), vibration intensity, and total active container capacity across fleet types.
+* **Key Analytical Visuals:**
+  * **Refrigeration & Alert Status Breakdown:** Compares normally operating cooling units against containers triggering high-temperature or humidity alerts.
+  * **Container Capacity & Fleet Distribution:** Summarizes total containers and average load capacities across refrigerated fleet categories.
+  * **Transit Micro-Climate Risk Analysis:** Identifies routes and product batches experiencing elevated environmental stress requiring priority rerouting.
 * **Upcoming — Page 3 (Rerouting & Financial Impact):** Planned — Recommended secondary market reroutes and margin optimization alerts.
 *
 ## Data Validation & Quality Audit Checklist
