@@ -16,11 +16,30 @@ df = df.sort_values("Timestamp")
 if "Temperature_C" not in df.columns:
     raise ValueError("Temperature_C column not found!")
 
+# Clean and validate temperature data
+df["Temperature_C"] = pd.to_numeric(
+    df["Temperature_C"], errors="coerce"
+)
+
+df = df.dropna(subset=["Temperature_C"])
+
+invalid_temp = df[
+    (df["Temperature_C"] < -50)
+    | (df["Temperature_C"] > 80)
+]
+
+print("Invalid Temperature Records:", len(invalid_temp))
+
+df = df[
+    (df["Temperature_C"] >= -50)
+    & (df["Temperature_C"] <= 80)
+]
+
 # Calculate average temperature
 average_temp = df["Temperature_C"].mean()
 
 print("Average Temperature:", round(average_temp, 2), "°C")
-print("Total Records:", len(df))
+print("Total Valid Records:", len(df))
 
 # Create temperature visualization
 plt.figure(figsize=(12, 6))
