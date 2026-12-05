@@ -13,8 +13,27 @@ df["Timestamp"] = pd.to_datetime(df["Timestamp"])
 if "Humidity_Percent" not in df.columns:
     raise ValueError("Humidity_Percent column not found!")
 
+# Convert humidity values into numeric format
+df["Humidity_Percent"] = pd.to_numeric(
+    df["Humidity_Percent"], errors="coerce"
+)
+
 # Remove missing humidity values
 df = df.dropna(subset=["Humidity_Percent"])
+
+# Identify invalid humidity readings
+invalid_humidity = df[
+    (df["Humidity_Percent"] < 0)
+    | (df["Humidity_Percent"] > 100)
+]
+
+print("Invalid Humidity Records:", len(invalid_humidity))
+
+# Keep only valid humidity readings
+df = df[
+    (df["Humidity_Percent"] >= 0)
+    & (df["Humidity_Percent"] <= 100)
+]
 
 # Sort data by timestamp
 df = df.sort_values("Timestamp")
@@ -23,8 +42,7 @@ df = df.sort_values("Timestamp")
 average_humidity = df["Humidity_Percent"].mean()
 
 print("Average Humidity:", round(average_humidity, 2), "%")
-print("Total Records:", len(df))
-
+print("Total Valid Records:", len(df))
 # Create humidity visualization
 plt.figure(figsize=(12, 6))
 
