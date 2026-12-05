@@ -44,8 +44,23 @@
   * **Refrigeration & Alert Status Breakdown:** Compares normally operating cooling units against containers triggering high-temperature or humidity alerts.
   * **Container Capacity & Fleet Distribution:** Summarizes total containers and average load capacities across refrigerated fleet categories.
   * **Transit Micro-Climate Risk Analysis:** Identifies routes and product batches experiencing elevated environmental stress requiring priority rerouting.
-* **Upcoming — Page 3 (Rerouting & Financial Impact):** Planned — Recommended secondary market reroutes and margin optimization alerts.
-*
+
+
+
+
+
+## Page 3 Overview — Route Optimization & Cost Scenarios
+* **Objective:** Evaluates alternative transit corridors, transport modes, and same-day price spreads to recommend optimal secondary-market reroutes that maximize net margin and minimize spoilage loss.
+* **Core Route & Financial KPIs:** Tracks average transit duration (hours), comparative rerouting transport cost (₹/KG), daily high-low market price spread, and net margin recovery across recommended corridors.
+* **Key Analytical Visuals:**
+  * **Transport Mode Cost Comparison:** Compares freight expenses and transit speeds across available logistics modes using `route_cost_scenarios.csv`.
+  * **Same-Day Market Price Spread Tracker:** Highlights daily peak-to-trough price differentials across perishable commodities from `same_day_price_comparison.csv`.
+  * **Shipment Transit & Rerouting Impact Analysis:** Evaluates shipment volumes (`Quantity_KG`) against transit hours from `shipment_analysis_detail.csv` to prioritize time-critical rerouting decisions.
+ 
+
+
+
+
 ## Data Validation & Quality Audit Checklist
 To ensure 100% reporting accuracy across all Power BI visuals, the following quality audits were completed across all seven processed CSV datasets:
 * **Schema & Column Integrity:** Verified consistent headers, data types, and units across `arbitrage_all_opportunities.csv`, `city_product_prices.csv`, and all supporting telemetry/route tables.
