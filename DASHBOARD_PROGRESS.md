@@ -45,9 +45,13 @@
   * **Container Capacity & Fleet Distribution:** Summarizes total containers and average load capacities across refrigerated fleet categories.
   * **Transit Micro-Climate Risk Analysis:** Identifies routes and product batches experiencing elevated environmental stress requiring priority rerouting.
 
+### Page 2 Completed Visuals & Embedded Screenshot
+* Built **Page 2 (`Container Telemetry & Spoilage Risk`)** in Power BI using `sensor_container_combined.csv` and `container_capacity_summary.csv`.
+* Features an **Average Container Temperature Gauge** (`9.69°C`), a 4-level interactive **Decomposition Tree** (`Refrigeration_Status` → `Container_Type` → `Container_ID` → `Sensor_ID`), a **Ribbon Chart** tracking vibration stress across container fleets, and a **Line & Clustered Column Chart** comparing sensor readings against average humidity.
 
+![Container Telemetry Dashboard](SCREENSHOT%202.png)
 
-
+---
 
 ## Page 3 Overview — Route Optimization & Cost Scenarios
 * **Objective:** Evaluates alternative transit corridors, transport modes, and same-day price spreads to recommend optimal secondary-market reroutes that maximize net margin and minimize spoilage loss.
