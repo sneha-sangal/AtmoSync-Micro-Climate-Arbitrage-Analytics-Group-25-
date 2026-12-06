@@ -49,7 +49,7 @@
 * Built **Page 2 (`Container Telemetry & Spoilage Risk`)** in Power BI using `sensor_container_combined.csv` and `container_capacity_summary.csv`.
 * Features an **Average Container Temperature Gauge** (`9.69°C`), a 4-level interactive **Decomposition Tree** (`Refrigeration_Status` → `Container_Type` → `Container_ID` → `Sensor_ID`), a **Ribbon Chart** tracking vibration stress across container fleets, and a **Line & Clustered Column Chart** comparing sensor readings against average humidity.
 
-![Container Telemetry Dashboard](SCREENSHOT%202.png)
+![Container Telemetry Dashboard](Screenshot%202.png)
 
 ---
 
