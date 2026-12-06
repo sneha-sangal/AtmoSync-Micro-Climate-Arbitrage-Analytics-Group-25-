@@ -56,6 +56,3 @@ The following analysis activities have been completed using Python:
 ## Current Status
 
 Data exploration, individual dataset analysis, sensor-container integration and preliminary arbitrage analysis have been completed. The analysis outputs and findings report have been prepared for further use in project visualisation and dashboard development.
-
-## Current Status
-Initial module setup. Dataset integration and actual analysis will begin once the cleaned dataset is available.
