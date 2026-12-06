@@ -24,6 +24,33 @@ df = df.sort_values("Timestamp")
 # Remove missing values
 df = df.dropna(subset=required_columns)
 
+# Convert sensor readings into numeric values
+sensor_columns = [
+    "Temperature_C",
+    "Humidity_Percent",
+    "Vibration_Level"
+]
+
+for col in sensor_columns:
+    df[col] = pd.to_numeric(df[col], errors="coerce")
+
+# Remove invalid numeric readings
+df = df.dropna(subset=sensor_columns)
+
+# Validate humidity readings
+invalid_humidity = df[
+    (df["Humidity_Percent"] < 0)
+    | (df["Humidity_Percent"] > 100)
+]
+
+print("Invalid Humidity Records:", len(invalid_humidity))
+
+df = df[
+    (df["Humidity_Percent"] >= 0)
+    & (df["Humidity_Percent"] <= 100)
+]
+
+print("Valid Sensor Records:", len(df))
 # Create three visualizations
 fig, axes = plt.subplots(3, 1, figsize=(12, 12))
 
