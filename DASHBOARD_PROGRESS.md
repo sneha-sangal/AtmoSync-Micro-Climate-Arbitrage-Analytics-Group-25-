@@ -51,6 +51,11 @@
 
 ![Container Telemetry Dashboard](Screenshot%202.png)
 
+## Executive Insights — Page 2 (Container Telemetry & Spoilage Risk)
+* **Thermal Stability Across Fleet:** Fleet-wide average container temperature sits at **9.69°C** (ranging from **2.73°C** to **14.19°C**), with **Operational** refrigeration units maintaining slightly warmer average loads (**9.70°C**) compared to **Intermittent** units (**9.66°C**).
+* **Container-Level Anomaly Drilldown:** Using the 4-level Decomposition Tree (`Refrigeration_Status` → `Container_Type` → `Container_ID` → `Sensor_ID`), **Reefer_40ft** units recorded higher average thermal readings (**9.97°C**, led by `CONT1037` / `SENS0037` at **14.00°C**) compared to **Reefer_20ft** and **Insulated_20ft** (**9.59°C** each), flagging specific containers for proactive rerouting.
+* **Humidity & Vibration Stress Correlation:** Across container categories, **Reefer_20ft** and **Insulated_20ft** generate higher cumulative sensor reading volumes and sustained humidity exposure, requiring continuous micro-climate alerts to prevent transit spoilage.
+
 ---
 
 ## Page 3 Overview — Route Optimization & Cost Scenarios
