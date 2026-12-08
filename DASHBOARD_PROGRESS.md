@@ -66,9 +66,13 @@
   * **Same-Day Market Price Spread Tracker:** Highlights daily peak-to-trough price differentials across perishable commodities from `same_day_price_comparison.csv`.
   * **Shipment Transit & Rerouting Impact Analysis:** Evaluates shipment volumes (`Quantity_KG`) against transit hours from `shipment_analysis_detail.csv` to prioritize time-critical rerouting decisions.
  
+### Page 3 Completed Visuals & Embedded Screenshot
+* Built **Page 3 (`Route Optimization & Cost Scenarios`)** in Power BI using `route_cost_scenarios.csv`, `same_day_price_comparison.csv`, `shipment_analysis_data.csv`, and `city_product_prices.csv`.
+* Features a **Same-Day Price Spread Area Chart** (`Highest_Price` vs. `Lowest_Price` by `Product`), a **Destination Route Cost Waterfall Chart**, a **Multi-Mode Scatter Chart** plotting `Quantity_KG` against `Transit_Hours` across `Insulated_Truck`, `Rail_Reefer`, and `Refrigerated_Truck`, and a **Bengaluru Commodity Price Funnel Chart** (led by **Avocados** at **₹172.81**).
 
+![Route Optimization Dashboard](Screenshot%203.png)
 
-
+---
 
 ## Data Validation & Quality Audit Checklist
 To ensure 100% reporting accuracy across all Power BI visuals, the following quality audits were completed across all seven processed CSV datasets:
