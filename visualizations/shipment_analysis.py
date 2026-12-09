@@ -20,18 +20,26 @@ for col in required_columns:
     if col not in df.columns:
         raise ValueError(f"Missing column: {col}")
 
+# Generate shipment data quality report
+total_records = len(df)
+
+# Count records with missing required values
+missing_records = df[required_columns].isna().any(axis=1).sum()
+
 # Remove missing values
-df = df.dropna(subset=required_columns)
+df = df.dropna(subset=required_columns).copy()
 
 # Convert numeric columns
-df["Quantity_KG"] = pd.to_numeric(
-    df["Quantity_KG"], errors="coerce"
-)
-df["Transport_Cost"] = pd.to_numeric(
-    df["Transport_Cost"], errors="coerce"
-)
+numeric_columns = ["Quantity_KG", "Transport_Cost"]
 
-df = df.dropna(subset=["Quantity_KG", "Transport_Cost"])
+for col in numeric_columns:
+    df[col] = pd.to_numeric(df[col], errors="coerce")
+
+# Count invalid numeric records
+invalid_numeric = df[numeric_columns].isna().any(axis=1).sum()
+
+# Remove invalid numeric values
+df = df.dropna(subset=numeric_columns).copy()
 
 # Validate positive shipment values
 invalid_rows = df[
@@ -39,14 +47,24 @@ invalid_rows = df[
     | (df["Transport_Cost"] < 0)
 ]
 
-print("Invalid shipment records:", len(invalid_rows))
+invalid_shipment_count = len(invalid_rows)
 
+# Keep only valid shipment records
 df = df[
     (df["Quantity_KG"] > 0)
     & (df["Transport_Cost"] >= 0)
-]
+].copy()
 
-print("Valid shipment records:", len(df))
+# Display data quality report
+print("\n--- Shipment Data Quality Report ---")
+print("Total Input Records:", total_records)
+print("Records with Missing Values:", missing_records)
+print("Invalid Numeric Records:", invalid_numeric)
+print("Invalid Shipment Records:", invalid_shipment_count)
+print("Total Removed Records:", total_records - len(df))
+print("Valid Shipment Records:", len(df))
+if df.empty:
+    raise ValueError("No valid shipment records available for analysis.")
 # Display summary
 print("Total Shipments:", df["Shipment_ID"].nunique())
 print("Total Quantity:", df["Quantity_KG"].sum(), "KG")
