@@ -72,6 +72,12 @@
 
 ![Route Optimization Dashboard](Screenshot%203.png)
 
+## Executive Insights — Page 3 (Route Optimization & Cost Scenarios)
+* **High-Value Commodity Spreads:** Same-day price comparisons and Bengaluru market benchmarks show **Avocados** leading at **₹172.81/KG**, followed by **Bell Peppers (₹137.04/KG)** and **Strawberries (₹104.73/KG)**, offering the widest margin buffers for cross-city rerouting.
+* **Route Cost & Hub Variance:** Destination route cost modeling highlights **Mumbai**, **Jaipur**, and **Nagpur** as primary high-cost corridors where optimized rerouting yields the greatest logistics savings.
+* **Multi-Mode Transit Efficiency:** Shipment scatter analysis (`Quantity_KG` vs. `Transit_Hours`) demonstrates that **Rail_Reefer**, **Refrigerated_Truck**, and **Insulated_Truck** handle balanced bulk loads up to **5,000 KG** across **8–46 hour** transit windows, enabling flexible mode switching based on container thermal urgency.
+*
+
 ---
 
 ## Data Validation & Quality Audit Checklist
