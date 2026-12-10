@@ -34,12 +34,29 @@ df = df[
     (df["Temperature_C"] >= -50)
     & (df["Temperature_C"] <= 80)
 ]
+if df.empty:
+    raise ValueError("No valid temperature records available for analysis.")
 
 # Calculate average temperature
 average_temp = df["Temperature_C"].mean()
 
 print("Average Temperature:", round(average_temp, 2), "°C")
 print("Total Valid Records:", len(df))
+
+# Calculate temperature statistics
+minimum_temp = df["Temperature_C"].min()
+maximum_temp = df["Temperature_C"].max()
+temperature_range = maximum_temp - minimum_temp
+temperature_std = df["Temperature_C"].std()
+
+# Display temperature analysis report
+print("\n--- Temperature Analysis Report ---")
+print("Minimum Temperature:", round(minimum_temp, 2), "°C")
+print("Maximum Temperature:", round(maximum_temp, 2), "°C")
+print("Average Temperature:", round(average_temp, 2), "°C")
+print("Temperature Range:", round(temperature_range, 2), "°C")
+print("Temperature Standard Deviation:", round(temperature_std, 2), "°C")
+
 
 # Create temperature visualization
 plt.figure(figsize=(12, 6))
