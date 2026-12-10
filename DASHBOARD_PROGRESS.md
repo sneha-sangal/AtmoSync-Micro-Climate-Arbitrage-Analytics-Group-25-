@@ -35,6 +35,11 @@
 
 ![Arbitrage Overview Dashboard](SCREENSHOT%201.png)
 
+## Executive Insights — Page 1 (Arbitrage Overview)
+* **Primary Arbitrage Destination Hubs:** Cross-city margin analysis identifies **Nagpur** and **Bengaluru** as the highest-yield destination hubs, consistently generating the largest unit price spreads across active supply corridors.
+* **Core Commodity Volume Leaders:** **Avocados (26.04%)** and **Tomatoes (21.42%)** account for nearly half of all **2,000** tracked shipments, establishing them as the top priority commodities for real-time arbitrage monitoring.
+* **Strong Net Unit Profitability:** Against an average logistics transport cost of **₹392.38/KG**, the fleet achieves an estimated gross margin of **₹2.46K/KG**, confirming strong financial viability for dynamic secondary-market rerouting.
+
 ---
 
 ## Page 2 Overview — Container Telemetry & Spoilage Risk
