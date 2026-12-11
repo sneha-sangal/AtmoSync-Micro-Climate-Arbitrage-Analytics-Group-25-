@@ -38,4 +38,12 @@ To maintain consistency between the processed datasets and Power BI visuals, the
 * **Estimated Gross Margin (₹/KG):** Represents net profitability per kilogram after deducting logistics expenses (`Potential_Price_Gap - Transport_Cost`).
 * **Total Shipments Tracked:** Count of validated transit records (`2,000` active shipments across monitored agricultural corridors).
 * **Spoilage Risk Threshold:** Flags containers exceeding safe temperature or humidity tolerances during transit for immediate secondary-market rerouting.
+
+## Dashboard User Guide & Interactive Navigation
+
+To explore the three-page **AtmoSync Power BI** reporting suite effectively, stakeholders can follow this navigation workflow:
+
+* **Page 1 — Arbitrage Overview:** Use the **Destination City** and **Product** slicers to filter total shipments (`2,000`), average transport costs, and gross margins across active supply corridors.
+* **Page 2 — Container Telemetry & Spoilage Risk:** Click individual branches inside the 4-level **Decomposition Tree** (`Refrigeration_Status` → `Container_Type` → `Container_ID` → `Sensor_ID`) to isolate high-temperature or elevated-vibration containers.
+* **Page 3 — Route Optimization & Cost Scenarios:** Cross-filter commodities on the **Bengaluru Price Funnel** and **Same-Day Price Spread Area Chart** alongside the **Multi-Mode Scatter Plot** to evaluate optimal rerouting modes (`Rail_Reefer`, `Refrigerated_Truck`, `Insulated_Truck`).
 *
