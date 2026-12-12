@@ -46,4 +46,12 @@ To explore the three-page **AtmoSync Power BI** reporting suite effectively, sta
 * **Page 1 — Arbitrage Overview:** Use the **Destination City** and **Product** slicers to filter total shipments (`2,000`), average transport costs, and gross margins across active supply corridors.
 * **Page 2 — Container Telemetry & Spoilage Risk:** Click individual branches inside the 4-level **Decomposition Tree** (`Refrigeration_Status` → `Container_Type` → `Container_ID` → `Sensor_ID`) to isolate high-temperature or elevated-vibration containers.
 * **Page 3 — Route Optimization & Cost Scenarios:** Cross-filter commodities on the **Bengaluru Price Funnel** and **Same-Day Price Spread Area Chart** alongside the **Multi-Mode Scatter Plot** to evaluate optimal rerouting modes (`Rail_Reefer`, `Refrigerated_Truck`, `Insulated_Truck`).
+
+## Business Recommendations & Action Plan
+
+Based on cross-page findings from the AtmoSync Power BI dashboard, three actionable supply-chain interventions are recommended:
+
+* **Prioritize High-Margin Rerouting Corridors:** Focus dynamic secondary-market rerouting on high-spread commodities such as **Avocados** (`₹172.81/KG` in Bengaluru) and **Bell Peppers** (`₹137.04/KG`) toward top-margin hubs like **Nagpur** and **Bengaluru**.
+* **Enforce Proactive Reefer_40ft Thermal Alerts:** Deploy automated threshold alerts on **Reefer_40ft** containers (averaging **9.97°C**, with sensor peaks up to **14.00°C**) to trigger early diversion before transit spoilage occurs.
+* **Optimize Transport Mode Selection by Urgency:** Shift bulk shipments up to **5,000 KG** with longer transit windows onto **Rail_Reefer** to reduce per-KG freight costs while reserving **Refrigerated_Truck** capacity for time-critical perishable batches.
 *
