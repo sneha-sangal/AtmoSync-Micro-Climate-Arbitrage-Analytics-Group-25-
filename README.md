@@ -54,4 +54,11 @@ Based on cross-page findings from the AtmoSync Power BI dashboard, three actiona
 * **Prioritize High-Margin Rerouting Corridors:** Focus dynamic secondary-market rerouting on high-spread commodities such as **Avocados** (`₹172.81/KG` in Bengaluru) and **Bell Peppers** (`₹137.04/KG`) toward top-margin hubs like **Nagpur** and **Bengaluru**.
 * **Enforce Proactive Reefer_40ft Thermal Alerts:** Deploy automated threshold alerts on **Reefer_40ft** containers (averaging **9.97°C**, with sensor peaks up to **14.00°C**) to trigger early diversion before transit spoilage occurs.
 * **Optimize Transport Mode Selection by Urgency:** Shift bulk shipments up to **5,000 KG** with longer transit windows onto **Rail_Reefer** to reduce per-KG freight costs while reserving **Refrigerated_Truck** capacity for time-critical perishable batches.
-*
+
+## Future Enhancements & Real-Time Integration Scope
+
+To evolve this analytical dashboard into a live production decision-support system, future iterations can incorporate:
+
+* **Direct Live Warehouse Streaming:** Connect Power BI via **DirectQuery** to **Snowflake** or **Apache Kafka** streams so container telemetry (`Average_Temperature`, `Average_Humidity`, `Average_Vibration`) refreshes automatically without manual CSV exports.
+* **Automated Spoilage Risk Scoring:** Integrate a predictive machine-learning risk score directly into the dataset to estimate remaining shelf-life hours per shipment.
+* **Dynamic Profit-Alert Triggers:** Configure **Power Automate** alerts on KPI cards to notify logistics operators immediately whenever net rerouting gross margin exceeds a target threshold.
