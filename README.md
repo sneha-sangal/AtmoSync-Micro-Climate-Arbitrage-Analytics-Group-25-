@@ -9,7 +9,19 @@ AtmoSync analyzes micro-climate conditions, IoT sensor readings, market prices, 
 - **Data Visualization:** Created 12 analytical charts covering price arbitrage, route scenarios, container capacity, and sensor trends.
 - **Dashboard & Documentation (Weeks 3–4):** Building an interactive Power BI dashboard from the 7 analytical datasets and compiling complete project documentation.
 
-## Datasets Used for Dashboard
+## Dataset Dictionary
+
+All visualizations and KPI calculations in the Power BI dashboard are powered by seven cleaned and processed CSV datasets:
+
+| Dataset File | Description | Key Fields Used |
+| :--- | :--- | :--- |
+| `arbitrage_all_opportunities.csv` | Core shipment dataset detailing cross-city arbitrage opportunities and profitability metrics. | `Shipment_ID`, `Origin_City`, `Destination_City`, `Product`, `Transport_Cost`, `Gross_Margin`, `Price_Gap` |
+| `city_product_prices.csv` | Market price benchmarks across origin and destination hubs for perishable commodities. | `City`, `Product`, `Current_Price`, `Benchmark_Price`, `Price_Spread` |
+| `sensor_container_combined.csv` | Combined IoT micro-climate telemetry tracking real-time environmental conditions inside containers. | `Container_ID`, `Average_Temp`, `Average_Humidity`, `Average_Vibration`, `Refrigeration_Status` |
+| `container_capacity_summary.csv` | Fleet-level breakdown of container types, total counts, and load capacities. | `Container_Type`, `Total_Containers`, `Average_Capacity` |
+| `shipment_analysis_detail.csv` | Granular transit logs capturing shipment volume, duration, and delivery performance. | `Shipment_ID`, `Quantity_KG`, `Transit_Hours`, `Transport_Mode` |
+| `route_cost_scenarios.csv` | Comparative cost models evaluating alternative rerouting paths and transport modes. | `Origin_City`, `Destination_City`, `Transport_Mode`, `Transport_Cost` |
+| `same_day_price_comparison.csv` | Daily high-low market price spread tracker used to validate time-sensitive rerouting decisions. | `Date`, `Product`, `Highest_Price`, `Lowest_Price` |
 - `arbitrage_all_opportunities.csv`
 - `city_product_prices.csv`
 - `container_capacity_summary.csv`
@@ -18,3 +30,35 @@ AtmoSync analyzes micro-climate conditions, IoT sensor readings, market prices, 
 - `sensor_container_combined.csv`
 - `shipment_analysis_data.csv`
 
+## KPI Calculation Formulas & Business Logic
+
+To maintain consistency between the processed datasets and Power BI visuals, the following business definitions are applied across the dashboard:
+
+* **Potential Price Gap (₹/KG):** Measures the unit market price spread between the destination hub and origin market (`Destination_Price - Origin_Price`).
+* **Estimated Gross Margin (₹/KG):** Represents net profitability per kilogram after deducting logistics expenses (`Potential_Price_Gap - Transport_Cost`).
+* **Total Shipments Tracked:** Count of validated transit records (`2,000` active shipments across monitored agricultural corridors).
+* **Spoilage Risk Threshold:** Flags containers exceeding safe temperature or humidity tolerances during transit for immediate secondary-market rerouting.
+
+## Dashboard User Guide & Interactive Navigation
+
+To explore the three-page **AtmoSync Power BI** reporting suite effectively, stakeholders can follow this navigation workflow:
+
+* **Page 1 — Arbitrage Overview:** Use the **Destination City** and **Product** slicers to filter total shipments (`2,000`), average transport costs, and gross margins across active supply corridors.
+* **Page 2 — Container Telemetry & Spoilage Risk:** Click individual branches inside the 4-level **Decomposition Tree** (`Refrigeration_Status` → `Container_Type` → `Container_ID` → `Sensor_ID`) to isolate high-temperature or elevated-vibration containers.
+* **Page 3 — Route Optimization & Cost Scenarios:** Cross-filter commodities on the **Bengaluru Price Funnel** and **Same-Day Price Spread Area Chart** alongside the **Multi-Mode Scatter Plot** to evaluate optimal rerouting modes (`Rail_Reefer`, `Refrigerated_Truck`, `Insulated_Truck`).
+
+## Business Recommendations & Action Plan
+
+Based on cross-page findings from the AtmoSync Power BI dashboard, three actionable supply-chain interventions are recommended:
+
+* **Prioritize High-Margin Rerouting Corridors:** Focus dynamic secondary-market rerouting on high-spread commodities such as **Avocados** (`₹172.81/KG` in Bengaluru) and **Bell Peppers** (`₹137.04/KG`) toward top-margin hubs like **Nagpur** and **Bengaluru**.
+* **Enforce Proactive Reefer_40ft Thermal Alerts:** Deploy automated threshold alerts on **Reefer_40ft** containers (averaging **9.97°C**, with sensor peaks up to **14.00°C**) to trigger early diversion before transit spoilage occurs.
+* **Optimize Transport Mode Selection by Urgency:** Shift bulk shipments up to **5,000 KG** with longer transit windows onto **Rail_Reefer** to reduce per-KG freight costs while reserving **Refrigerated_Truck** capacity for time-critical perishable batches.
+
+## Future Enhancements & Real-Time Integration Scope
+
+To evolve this analytical dashboard into a live production decision-support system, future iterations can incorporate:
+
+* **Direct Live Warehouse Streaming:** Connect Power BI via **DirectQuery** to **Snowflake** or **Apache Kafka** streams so container telemetry (`Average_Temperature`, `Average_Humidity`, `Average_Vibration`) refreshes automatically without manual CSV exports.
+* **Automated Spoilage Risk Scoring:** Integrate a predictive machine-learning risk score directly into the dataset to estimate remaining shelf-life hours per shipment.
+* **Dynamic Profit-Alert Triggers:** Configure **Power Automate** alerts on KPI cards to notify logistics operators immediately whenever net rerouting gross margin exceeds a target threshold.

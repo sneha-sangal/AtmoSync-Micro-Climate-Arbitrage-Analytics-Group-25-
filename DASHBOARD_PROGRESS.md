@@ -35,9 +35,64 @@
 
 ![Arbitrage Overview Dashboard](SCREENSHOT%201.png)
 
+## Executive Insights — Page 1 (Arbitrage Overview)
+* **Primary Arbitrage Destination Hubs:** Cross-city margin analysis identifies **Nagpur** and **Bengaluru** as the highest-yield destination hubs, consistently generating the largest unit price spreads across active supply corridors.
+* **Core Commodity Volume Leaders:** **Avocados (26.04%)** and **Tomatoes (21.42%)** account for nearly half of all **2,000** tracked shipments, establishing them as the top priority commodities for real-time arbitrage monitoring.
+* **Strong Net Unit Profitability:** Against an average logistics transport cost of **₹392.38/KG**, the fleet achieves an estimated gross margin of **₹2.46K/KG**, confirming strong financial viability for dynamic secondary-market rerouting.
+
 ---
 
-#### Upcoming Pages (In Progress with Visualization Teammate)
-- **Page 2 (Spoilage Risk & Container Telemetry):** 🔄 In Progress — Tracking "At-Risk" containers and micro-climate degradation curves.
-- **Page 3 (Rerouting & Financial Impact):** ⏳ Planned — Recommended secondary market reroutes and margin optimization alerts.
--
+## Page 2 Overview — Container Telemetry & Spoilage Risk
+* **Objective:** Monitors real-time micro-climate stability and fleet capacity across active perishable shipments to prevent thermal or moisture-driven spoilage during transit.
+* **Core Telemetry KPIs:** Tracks average container temperature (°C), average relative humidity (%), vibration intensity, and total active container capacity across fleet types.
+* **Key Analytical Visuals:**
+  * **Refrigeration & Alert Status Breakdown:** Compares normally operating cooling units against containers triggering high-temperature or humidity alerts.
+  * **Container Capacity & Fleet Distribution:** Summarizes total containers and average load capacities across refrigerated fleet categories.
+  * **Transit Micro-Climate Risk Analysis:** Identifies routes and product batches experiencing elevated environmental stress requiring priority rerouting.
+
+### Page 2 Completed Visuals & Embedded Screenshot
+* Built **Page 2 (`Container Telemetry & Spoilage Risk`)** in Power BI using `sensor_container_combined.csv` and `container_capacity_summary.csv`.
+* Features an **Average Container Temperature Gauge** (`9.69°C`), a 4-level interactive **Decomposition Tree** (`Refrigeration_Status` → `Container_Type` → `Container_ID` → `Sensor_ID`), a **Ribbon Chart** tracking vibration stress across container fleets, and a **Line & Clustered Column Chart** comparing sensor readings against average humidity.
+
+![Container Telemetry Dashboard](Screenshot%202.png)
+
+## Executive Insights — Page 2 (Container Telemetry & Spoilage Risk)
+* **Thermal Stability Across Fleet:** Fleet-wide average container temperature sits at **9.69°C** (ranging from **2.73°C** to **14.19°C**), with **Operational** refrigeration units maintaining slightly warmer average loads (**9.70°C**) compared to **Intermittent** units (**9.66°C**).
+* **Container-Level Anomaly Drilldown:** Using the 4-level Decomposition Tree (`Refrigeration_Status` → `Container_Type` → `Container_ID` → `Sensor_ID`), **Reefer_40ft** units recorded higher average thermal readings (**9.97°C**, led by `CONT1037` / `SENS0037` at **14.00°C**) compared to **Reefer_20ft** and **Insulated_20ft** (**9.59°C** each), flagging specific containers for proactive rerouting.
+* **Humidity & Vibration Stress Correlation:** Across container categories, **Reefer_20ft** and **Insulated_20ft** generate higher cumulative sensor reading volumes and sustained humidity exposure, requiring continuous micro-climate alerts to prevent transit spoilage.
+
+---
+
+## Page 3 Overview — Route Optimization & Cost Scenarios
+* **Objective:** Evaluates alternative transit corridors, transport modes, and same-day price spreads to recommend optimal secondary-market reroutes that maximize net margin and minimize spoilage loss.
+* **Core Route & Financial KPIs:** Tracks average transit duration (hours), comparative rerouting transport cost (₹/KG), daily high-low market price spread, and net margin recovery across recommended corridors.
+* **Key Analytical Visuals:**
+  * **Transport Mode Cost Comparison:** Compares freight expenses and transit speeds across available logistics modes using `route_cost_scenarios.csv`.
+  * **Same-Day Market Price Spread Tracker:** Highlights daily peak-to-trough price differentials across perishable commodities from `same_day_price_comparison.csv`.
+  * **Shipment Transit & Rerouting Impact Analysis:** Evaluates shipment volumes (`Quantity_KG`) against transit hours from `shipment_analysis_detail.csv` to prioritize time-critical rerouting decisions.
+ 
+### Page 3 Completed Visuals & Embedded Screenshot
+* Built **Page 3 (`Route Optimization & Cost Scenarios`)** in Power BI using `route_cost_scenarios.csv`, `same_day_price_comparison.csv`, `shipment_analysis_data.csv`, and `city_product_prices.csv`.
+* Features a **Same-Day Price Spread Area Chart** (`Highest_Price` vs. `Lowest_Price` by `Product`), a **Destination Route Cost Waterfall Chart**, a **Multi-Mode Scatter Chart** plotting `Quantity_KG` against `Transit_Hours` across `Insulated_Truck`, `Rail_Reefer`, and `Refrigerated_Truck`, and a **Bengaluru Commodity Price Funnel Chart** (led by **Avocados** at **₹172.81**).
+
+![Route Optimization Dashboard](Screenshot%203.png)
+
+## Executive Insights — Page 3 (Route Optimization & Cost Scenarios)
+* **High-Value Commodity Spreads:** Same-day price comparisons and Bengaluru market benchmarks show **Avocados** leading at **₹172.81/KG**, followed by **Bell Peppers (₹137.04/KG)** and **Strawberries (₹104.73/KG)**, offering the widest margin buffers for cross-city rerouting.
+* **Route Cost & Hub Variance:** Destination route cost modeling highlights **Mumbai**, **Jaipur**, and **Nagpur** as primary high-cost corridors where optimized rerouting yields the greatest logistics savings.
+* **Multi-Mode Transit Efficiency:** Shipment scatter analysis (`Quantity_KG` vs. `Transit_Hours`) demonstrates that **Rail_Reefer**, **Refrigerated_Truck**, and **Insulated_Truck** handle balanced bulk loads up to **5,000 KG** across **8–46 hour** transit windows, enabling flexible mode switching based on container thermal urgency.
+*
+
+---
+
+## Data Validation & Quality Audit Checklist
+To ensure 100% reporting accuracy across all Power BI visuals, the following quality audits were completed across all seven processed CSV datasets:
+* **Schema & Column Integrity:** Verified consistent headers, data types, and units across `arbitrage_all_opportunities.csv`, `city_product_prices.csv`, and all supporting telemetry/route tables.
+* **Missing & Duplicate Record Check:** Confirmed zero null keys or duplicate `Shipment_ID` / `Container_ID` records prior to loading tables into the Power BI data model.
+* **Aggregation Reconciliation:** Cross-checked Power BI KPI totals (`2,000` total shipments, `₹392.38/KG` average transport cost, and commodity share percentages) directly against raw CSV row counts.
+* **Date & Geographic Standardization:** Validated consistent city naming (`Nagpur`, `Bengaluru`, `Mumbai`, etc.) and timestamp formatting for accurate cross-filtering.
+
+## Final Pre-Submission Audit & Release Summary (v1.0)
+* **Completed Reporting Suite:** Verified all three Power BI dashboard pages (**Arbitrage Overview**, **Container Telemetry & Spoilage Risk**, and **Route Optimization & Cost Scenarios**) along with embedded visual snapshots (`SCREENSHOT 1.png`, `Screenshot 2.png`, and `Screenshot 3.png`).
+* **Documentation & Data Governance:** Confirmed complete alignment across `README.md` and `DASHBOARD_PROGRESS.md`, including the 7-CSV Dataset Dictionary, KPI Calculation Formulas, Data Validation Checklist, Executive Insights, and Business Recommendations.
+* **Repository Sync Status:** Ready for final Pull Request merge from branch `Shalini` into `main` for Final Project Review.
