@@ -34,18 +34,19 @@ All visualizations and KPI calculations in the Power BI dashboard are powered by
 
 To maintain consistency between the processed datasets and Power BI visuals, the following business definitions are applied across the dashboard:
 
-* **Potential Price Gap (₹/KG):** Measures the unit market price spread between the destination hub and origin market (`Destination_Price - Origin_Price`).
-* **Estimated Gross Margin (₹/KG):** Represents net profitability per kilogram after deducting logistics expenses (`Potential_Price_Gap - Transport_Cost`).
-* **Total Shipments Tracked:** Count of validated transit records (`2,000` active shipments across monitored agricultural corridors).
+* **Potential Price Gap (₹/KG):** Measures the unit market price spread between the destination hub and origin market (`Destination_Price - Origin_Price`, averaging **₹12.32/KG** across tracked corridors).
+* **Estimated Gross Margin (₹/KG):** Represents average net profitability per kilogram after deducting logistics expenses (**₹11.61/KG** average gross margin against an average transport cost of **₹1.85/KG**).
+* **Total Shipments Tracked:** Count of **500** unique validated transit records across the five monitored agricultural commodities (**Avocados, Bananas, Grapes, Mangoes, and Tomatoes**).
 * **Spoilage Risk Threshold:** Flags containers exceeding safe temperature or humidity tolerances during transit for immediate secondary-market rerouting.
 
 ## Dashboard User Guide & Interactive Navigation
 
 To explore the three-page **AtmoSync Power BI** reporting suite effectively, stakeholders can follow this navigation workflow:
 
-* **Page 1 — Arbitrage Overview:** Use the **Destination City** and **Product** slicers to filter total shipments (`2,000`), average transport costs, and gross margins across active supply corridors.
+* **Page 1 — Arbitrage Overview:** Use the **Destination City** and **Product** slicers to filter total unique shipments (**500**), average price spread (**₹12.32/KG**), average transport cost (**₹1.85/KG**), and average gross margin (**₹11.61/KG**) across active supply corridors.
 * **Page 2 — Container Telemetry & Spoilage Risk:** Click individual branches inside the 4-level **Decomposition Tree** (`Refrigeration_Status` → `Container_Type` → `Container_ID` → `Sensor_ID`) to isolate high-temperature or elevated-vibration containers.
-* **Page 3 — Route Optimization & Cost Scenarios:** Cross-filter commodities on the **Bengaluru Price Funnel** and **Same-Day Price Spread Area Chart** alongside the **Multi-Mode Scatter Plot** to evaluate optimal rerouting modes (`Rail_Reefer`, `Refrigerated_Truck`, `Insulated_Truck`).
+* **Page 3 — Route Optimization & Cost Scenarios:** Cross-filter the five tracked commodities (**Avocados, Bananas, Grapes, Mangoes, and Tomatoes**) on the **Bengaluru Price Funnel** and **Same-Day Price Spread Area Chart** alongside the **Multi-Mode Scatter Plot** to evaluate optimal rerouting modes (`Rail_Reefer`, `Refrigerated_Truck`, `Insulated_Truck`).
+
 
 ## Business Recommendations & Action Plan
 
