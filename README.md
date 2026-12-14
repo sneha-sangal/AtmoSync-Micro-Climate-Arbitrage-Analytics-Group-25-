@@ -34,26 +34,27 @@ All visualizations and KPI calculations in the Power BI dashboard are powered by
 
 To maintain consistency between the processed datasets and Power BI visuals, the following business definitions are applied across the dashboard:
 
-* **Potential Price Gap (₹/KG):** Measures the unit market price spread between the destination hub and origin market (`Destination_Price - Origin_Price`).
-* **Estimated Gross Margin (₹/KG):** Represents net profitability per kilogram after deducting logistics expenses (`Potential_Price_Gap - Transport_Cost`).
-* **Total Shipments Tracked:** Count of validated transit records (`2,000` active shipments across monitored agricultural corridors).
+* **Potential Price Gap (₹/KG):** Measures the unit market price spread between the destination hub and origin market (`Destination_Price - Origin_Price`, averaging **₹12.32/KG** across tracked corridors).
+* **Estimated Gross Margin (₹/KG):** Represents average net profitability per kilogram after deducting logistics expenses (**₹11.61/KG** average gross margin against an average transport cost of **₹1.85/KG**).
+* **Total Shipments Tracked:** Count of **500** unique validated transit records across the five monitored agricultural commodities (**Avocados, Bananas, Grapes, Mangoes, and Tomatoes**).
 * **Spoilage Risk Threshold:** Flags containers exceeding safe temperature or humidity tolerances during transit for immediate secondary-market rerouting.
 
 ## Dashboard User Guide & Interactive Navigation
 
 To explore the three-page **AtmoSync Power BI** reporting suite effectively, stakeholders can follow this navigation workflow:
 
-* **Page 1 — Arbitrage Overview:** Use the **Destination City** and **Product** slicers to filter total shipments (`2,000`), average transport costs, and gross margins across active supply corridors.
+* **Page 1 — Arbitrage Overview:** Use the **Destination City** and **Product** slicers to filter total unique shipments (**500**), average price spread (**₹12.32/KG**), average transport cost (**₹1.85/KG**), and average gross margin (**₹11.61/KG**) across active supply corridors.
 * **Page 2 — Container Telemetry & Spoilage Risk:** Click individual branches inside the 4-level **Decomposition Tree** (`Refrigeration_Status` → `Container_Type` → `Container_ID` → `Sensor_ID`) to isolate high-temperature or elevated-vibration containers.
-* **Page 3 — Route Optimization & Cost Scenarios:** Cross-filter commodities on the **Bengaluru Price Funnel** and **Same-Day Price Spread Area Chart** alongside the **Multi-Mode Scatter Plot** to evaluate optimal rerouting modes (`Rail_Reefer`, `Refrigerated_Truck`, `Insulated_Truck`).
+* **Page 3 — Route Optimization & Cost Scenarios:** Cross-filter the five tracked commodities (**Avocados, Bananas, Grapes, Mangoes, and Tomatoes**) on the **Bengaluru Price Funnel** and **Same-Day Price Spread Area Chart** alongside the **Multi-Mode Scatter Plot** to evaluate optimal rerouting modes (`Rail_Reefer`, `Refrigerated_Truck`, `Insulated_Truck`).
+
 
 ## Business Recommendations & Action Plan
 
 Based on cross-page findings from the AtmoSync Power BI dashboard, three actionable supply-chain interventions are recommended:
 
-* **Prioritize High-Margin Rerouting Corridors:** Focus dynamic secondary-market rerouting on high-spread commodities such as **Avocados** (`₹172.81/KG` in Bengaluru) and **Bell Peppers** (`₹137.04/KG`) toward top-margin hubs like **Nagpur** and **Bengaluru**.
+* **Prioritize High-Margin Rerouting Corridors:** Focus dynamic secondary-market rerouting on high-spread commodities among the five tracked crops (**Avocados**, **Bananas**, **Grapes**, **Mangoes**, and **Tomatoes**)—led by **Avocados** (`₹172.81/KG` in Bengaluru)—toward top-margin hubs like **Nagpur** and **Bengaluru**.
 * **Enforce Proactive Reefer_40ft Thermal Alerts:** Deploy automated threshold alerts on **Reefer_40ft** containers (averaging **9.97°C**, with sensor peaks up to **14.00°C**) to trigger early diversion before transit spoilage occurs.
-* **Optimize Transport Mode Selection by Urgency:** Shift bulk shipments up to **5,000 KG** with longer transit windows onto **Rail_Reefer** to reduce per-KG freight costs while reserving **Refrigerated_Truck** capacity for time-critical perishable batches.
+* **Optimize Transport Mode Selection by Urgency:** Shift bulk shipments up to **5,000 KG** with longer transit windows onto **Rail_Reefer** to maintain low unit freight costs (averaging **₹1.85/KG** fleet-wide) while reserving **Refrigerated_Truck** capacity for time-critical perishable batches.
 
 ## Future Enhancements & Real-Time Integration Scope
 
@@ -61,4 +62,5 @@ To evolve this analytical dashboard into a live production decision-support syst
 
 * **Direct Live Warehouse Streaming:** Connect Power BI via **DirectQuery** to **Snowflake** or **Apache Kafka** streams so container telemetry (`Average_Temperature`, `Average_Humidity`, `Average_Vibration`) refreshes automatically without manual CSV exports.
 * **Automated Spoilage Risk Scoring:** Integrate a predictive machine-learning risk score directly into the dataset to estimate remaining shelf-life hours per shipment.
-* **Dynamic Profit-Alert Triggers:** Configure **Power Automate** alerts on KPI cards to notify logistics operators immediately whenever net rerouting gross margin exceeds a target threshold.
+* **Dynamic Profit-Alert Triggers:** Configure **Power Automate** alerts on KPI cards to notify logistics operators immediately whenever estimated net rerouting gross margin exceeds the **₹11.61/KG** fleet benchmark.
+
