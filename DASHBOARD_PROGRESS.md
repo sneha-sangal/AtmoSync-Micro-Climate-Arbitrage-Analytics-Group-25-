@@ -33,7 +33,7 @@
   - **Total Shipments by Product (Donut Chart):** Tracks shipment distribution across perishable commodities—Avocados (17.0%), Tomatoes (21.8%), Mangoes (19.2%), Bananas (22.6%), and Grapes (15.03%).
 - **Data Integrity Check:** Verified all KPI aggregations and category percentages match the underlying CSV records.
 
-![Arbitrage Overview Dashboard](SCREENSHOT%201.png)
+![Arbitrage Overview Dashboard](Screenshot%201.png)
 
 ## Executive Insights — Page 1 (Arbitrage Overview)
 * **Primary Arbitrage Destination Hubs:** Cross-city margin analysis identifies **Nagpur** and **Bengaluru** as the highest-yield destination hubs, consistently generating the largest unit price spreads across active supply corridors.
