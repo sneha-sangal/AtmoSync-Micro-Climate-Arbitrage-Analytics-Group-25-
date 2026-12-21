@@ -73,3 +73,12 @@ Five datasets were collected and organized for the project.
 Data collection and data cleaning were completed as the initial stages of the AtmoSync project. The prepared datasets are ready for the next stages of data analysis and visualization.
 
 **Project:** AtmoSync – Micro-Climate Arbitrage Analytics
+
+
+
+
+
+
+
+
+                                   THANK YOU 
